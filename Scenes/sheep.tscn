@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dr2sag8osdivu"]
+
+[ext_resource type="PackedScene" uid="uid://dneag64fqbmqi" path="res://Scenes/horse.tscn" id="1_okt0m"]
+[ext_resource type="Texture2D" uid="uid://crp5iny83duhc" path="res://Images/sheep_move_0.png" id="2_dlixe"]
+[ext_resource type="Texture2D" uid="uid://djoq7hs1f2cyd" path="res://Images/sheep_move_1.png" id="3_nqg6p"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bvhs2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dlixe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nqg6p")
+}],
+"loop": true,
+"name": &"run",
+"speed": 3.0
+}]
+
+[node name="sheep" groups=["sheep"] instance=ExtResource("1_okt0m")]
+min_run_speed = 100.0
+max_run_speed = 170.0
+eat_stamina = 50.0
+can_kill = false
+sheep = true
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+sprite_frames = SubResource("SpriteFrames_bvhs2")
+frame = 1
+frame_progress = 0.11398

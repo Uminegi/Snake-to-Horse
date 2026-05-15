@@ -1,0 +1,111 @@
+[gd_scene load_steps=17 format=3 uid="uid://bv580esscisu7"]
+
+[ext_resource type="Script" uid="uid://dccxj6g3expes" path="res://Codes/snake.gd" id="1_16tbv"]
+[ext_resource type="Texture2D" uid="uid://45p102wbx3v1" path="res://Images/snake_attack.png" id="2_fmxil"]
+[ext_resource type="Texture2D" uid="uid://di780m3uqjsjo" path="res://Images/snake_move_horizontal_0.png" id="2_pnn8g"]
+[ext_resource type="Texture2D" uid="uid://dwgnhxsnmdd5p" path="res://Images/snake_attack_v.png" id="3_kaj0w"]
+[ext_resource type="Texture2D" uid="uid://b3vi60i2t7sp1" path="res://Images/snake_move_horizontal_1.png" id="3_p48en"]
+[ext_resource type="Texture2D" uid="uid://dwb0qw1b6g321" path="res://Images/eat_horizontal_0.png" id="4_4u844"]
+[ext_resource type="Texture2D" uid="uid://bnuchp40lmswc" path="res://Images/snake_move_vertical_0.png" id="4_6tu6o"]
+[ext_resource type="Texture2D" uid="uid://dnf2f31h8upkh" path="res://Images/eat_horizontal_1.png" id="5_km451"]
+[ext_resource type="Texture2D" uid="uid://0hx7nxp4e8pq" path="res://Images/snake_move_vertical_1.png" id="5_v1exp"]
+[ext_resource type="Texture2D" uid="uid://1fg8pxjhqgqf" path="res://Images/eat_horizontal_2.png" id="6_34qw1"]
+[ext_resource type="Texture2D" uid="uid://cmvtgvcxw2vkd" path="res://Images/eat_vertical_0.png" id="7_7okff"]
+[ext_resource type="Texture2D" uid="uid://oy8snlm0bx82" path="res://Images/eat_vertical__1.png" id="8_70syq"]
+[ext_resource type="Texture2D" uid="uid://40iwu7gy3np4" path="res://Images/eat_vertical__2.png" id="9_4i58y"]
+[ext_resource type="AudioStream" uid="uid://fqei8a32nepy" path="res://Sounds/dash.mp3" id="14_kaj0w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pox6b"]
+size = Vector2(120, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rku0m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fmxil")
+}],
+"loop": true,
+"name": &"attack_horizontal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kaj0w")
+}],
+"loop": true,
+"name": &"attack_vertical",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_4u844")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_km451")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_34qw1")
+}],
+"loop": false,
+"name": &"eat_horizontal",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7okff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_70syq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4i58y")
+}],
+"loop": false,
+"name": &"eat_vertical",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pnn8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p48en")
+}],
+"loop": true,
+"name": &"move_horizontal",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6tu6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_v1exp")
+}],
+"loop": true,
+"name": &"move_vertical",
+"speed": 3.0
+}]
+
+[node name="Snake" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_16tbv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pox6b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.175, 0.175)
+sprite_frames = SubResource("SpriteFrames_rku0m")
+animation = &"move_horizontal"
+
+[node name="AttackCoolTimer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+
+[node name="DashSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_kaj0w")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="AttackCoolTimer" to="." method="_on_attack_cool_timer_timeout"]

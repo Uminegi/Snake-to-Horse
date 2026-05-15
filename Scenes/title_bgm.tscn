@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b21nk3nivnrpo"]
+
+[ext_resource type="Script" uid="uid://b3vll1e65yjqw" path="res://Codes/title_bgm.gd" id="1_4s2ps"]
+[ext_resource type="AudioStream" uid="uid://st4dq0eopr4h" path="res://Sounds/BGM/title.mp3" id="1_fnl5t"]
+
+[node name="Title_BGM" type="Node"]
+script = ExtResource("1_4s2ps")
+
+[node name="BMG_title" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_fnl5t")

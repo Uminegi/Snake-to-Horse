@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbv7br6qes4o8"]
+
+[ext_resource type="Script" uid="uid://berfkr747vcnm" path="res://Codes/credit.gd" id="1_opfkp"]
+[ext_resource type="PackedScene" uid="uid://7xdqyqryitq0" path="res://Scenes/UI/back_ground.tscn" id="2_w5y3o"]
+[ext_resource type="FontFile" uid="uid://bp2rymqlc6y1o" path="res://Fonts/UDEVGothic-Bold.ttf" id="3_2kdgp"]
+
+[node name="Credit" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_opfkp")
+
+[node name="BackGround" parent="." instance=ExtResource("2_w5y3o")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_fonts/font = ExtResource("3_2kdgp")
+theme_override_font_sizes/font_size = 30
+text = "Escキー : 戻る"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 291
+
+[node name="Control" type="Control" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Control" type="Control" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2kdgp")
+theme_override_font_sizes/font_size = 47
+text = "企画・プログラム : Uminegi"
+
+[node name="Label2" type="Label" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2kdgp")
+theme_override_font_sizes/font_size = 47
+text = "イラスト : Uminegiの姉"
+
+[node name="Label3" type="Label" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2kdgp")
+theme_override_font_sizes/font_size = 47
+text = "BGM : 
+   「静謐を宿す庭」 作曲：のる
+   「厳かな武家屋敷」 作曲：alaki paca
+   「おまつりばやし」 作曲：蒲鉾さちこ
+   出典：DOVA-SYNDROME"
+
+[node name="Label4" type="Label" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2kdgp")
+theme_override_font_sizes/font_size = 47
+text = "効果音 : 効果音ラボ"

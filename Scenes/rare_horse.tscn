@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://103s8736tkjx"]
+
+[ext_resource type="PackedScene" uid="uid://dneag64fqbmqi" path="res://Scenes/horse.tscn" id="1_le1ag"]
+[ext_resource type="Texture2D" uid="uid://dcnqee6y746h8" path="res://Images/rare_horse_move_0.png" id="2_fflal"]
+[ext_resource type="Texture2D" uid="uid://3s8o6qd2nswa" path="res://Images/rare_horse_move_1.png" id="3_3lysb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3q4n0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fflal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3lysb")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="RareHorse" instance=ExtResource("1_le1ag")]
+min_run_speed = 350.0
+max_run_speed = 500.0
+eat_stamina = 60.0
+can_kill = false
+point = 7
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+sprite_frames = SubResource("SpriteFrames_3q4n0")
+frame_progress = 0.892744

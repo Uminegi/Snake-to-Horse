@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdcqlawqsjghy"]
+
+[ext_resource type="Script" uid="uid://cg37qdpxbku6b" path="res://Codes/how_to_play_base.gd" id="1_3o14o"]
+[ext_resource type="PackedScene" uid="uid://7xdqyqryitq0" path="res://Scenes/UI/back_ground.tscn" id="1_h817a"]
+
+[node name="HowToPlayBase" type="CanvasLayer"]
+script = ExtResource("1_3o14o")
+
+[node name="BackGround" parent="." instance=ExtResource("1_h817a")]

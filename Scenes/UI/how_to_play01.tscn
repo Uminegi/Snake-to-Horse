@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://0m1v6j48bcli"]
+
+[ext_resource type="PackedScene" uid="uid://7xdqyqryitq0" path="res://Scenes/UI/back_ground.tscn" id="1_psw1v"]
+[ext_resource type="Script" uid="uid://c8heie8q7rh0e" path="res://Codes/how_to_play.gd" id="1_xpb7e"]
+[ext_resource type="FontFile" uid="uid://1umxnanmqeu3" path="res://Fonts/main_font.ttf" id="2_xpb7e"]
+[ext_resource type="FontFile" uid="uid://bp2rymqlc6y1o" path="res://Fonts/UDEVGothic-Bold.ttf" id="4_til4y"]
+
+[node name="HowToPlay01" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xpb7e")
+
+[node name="BackGround" parent="." instance=ExtResource("1_psw1v")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -288.0
+offset_top = 34.0
+offset_right = 292.0
+offset_bottom = 151.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_xpb7e")
+theme_override_font_sizes/font_size = 116
+text = "～遊び方～"
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_fonts/font = ExtResource("4_til4y")
+theme_override_font_sizes/font_size = 30
+text = "Escキー : 戻る"
+
+[node name="Label3" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -451.0
+offset_top = -133.5
+offset_right = 451.0
+offset_bottom = 133.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_xpb7e")
+theme_override_font_sizes/font_size = 41
+text = "・年越しまでにたくさん馬を食べて午になろう!!
+・馬に触れることで馬を食べることができる
+・WASDで移動できる
+・Shiftでダッシュができる
+・ダッシュにはスタミナが必要
+・レアな馬や大きな馬がいるかも!?"

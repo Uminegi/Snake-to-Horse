@@ -1,0 +1,89 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxjm3ekk8y3nk"]
+
+[ext_resource type="Script" uid="uid://nswvbs1ofw21" path="res://Codes/end.gd" id="1_4atc2"]
+[ext_resource type="FontFile" uid="uid://1umxnanmqeu3" path="res://Fonts/main_font.ttf" id="1_oblvc"]
+[ext_resource type="Script" uid="uid://ba7321pr6lom2" path="res://Codes/fade_rect.gd" id="3_ox4yc"]
+[ext_resource type="Texture2D" uid="uid://cvi6y81o0pkt1" path="res://Images/result_snakehorse_0.png" id="4_16dl7"]
+[ext_resource type="FontFile" uid="uid://bp2rymqlc6y1o" path="res://Fonts/UDEVGothic-Bold.ttf" id="5_2vs1c"]
+[ext_resource type="AudioStream" uid="uid://ceaj2c0ke5xu5" path="res://Sounds/BGM/end.mp3" id="6_2vs1c"]
+
+[node name="End" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4atc2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 25.0
+offset_bottom = 177.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.847059, 0.352941, 1)
+theme_override_fonts/font = ExtResource("1_oblvc")
+theme_override_font_sizes/font_size = 151
+text = "謹賀新年"
+horizontal_alignment = 1
+
+[node name="ResultSprite" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(640, 360)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_16dl7")
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+offset_right = 210.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_fonts/font = ExtResource("5_2vs1c")
+theme_override_font_sizes/font_size = 30
+text = "Escキー : 戻る"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -106.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Result" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_oblvc")
+theme_override_font_sizes/font_size = 50
+text = "巳午"
+horizontal_alignment = 1
+
+[node name="Point" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_oblvc")
+theme_override_font_sizes/font_size = 50
+text = "午ポイント : "
+horizontal_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("3_ox4yc")
+
+[node name="BGM_end" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_2vs1c")
+autoplay = true
+parameters/looping = true

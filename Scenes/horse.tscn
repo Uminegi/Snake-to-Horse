@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://dneag64fqbmqi"]
+
+[ext_resource type="Script" uid="uid://68mpg820e1y2" path="res://Codes/horse.gd" id="1_i6lth"]
+[ext_resource type="Texture2D" uid="uid://cjs2ed3dg6phy" path="res://Images/horse_move_0.png" id="2_i6lth"]
+[ext_resource type="Texture2D" uid="uid://cgyi5jgyqm3ey" path="res://Images/hore_move_1.png" id="3_4uktf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40mhf"]
+size = Vector2(108, 62)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xkgl0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i6lth")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4uktf")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="Horse" type="CharacterBody2D" groups=["horses", "normal"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_i6lth")
+eat_stamina = 30.0
+can_kill = true
+point = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_40mhf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["horses", "normal"]]
+scale = Vector2(0.145, 0.145)
+sprite_frames = SubResource("SpriteFrames_xkgl0")
+animation = &"run"
+
+[node name="ActionTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="timeout" from="ActionTimer" to="." method="_on_action_timer_timeout"]

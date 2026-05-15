@@ -1,0 +1,16 @@
+This game uses the following third-party materials and software.
+
+[BGM]
+- 「静謐を宿す庭」 by のる
+  Source: DOVA-SYNDROME
+- 「厳かな武家屋敷」 by alaki paca
+  Source: DOVA-SYNDROME
+- 「おまつりばやし」 by 蒲鉾さちこ
+  Source: DOVA-SYNDROME
+
+[Sound Effects]
+- 効果音ラボ
+
+[Game Engine]
+- Godot Engine
+  License: MIT License

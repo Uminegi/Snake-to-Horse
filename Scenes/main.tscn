@@ -1,0 +1,177 @@
+[gd_scene load_steps=12 format=3 uid="uid://brhkvryykl1go"]
+
+[ext_resource type="Script" uid="uid://dcwuh8s1vut1s" path="res://Codes/main.gd" id="1_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bv580esscisu7" path="res://Scenes/snake.tscn" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://csurb4chqxmpv" path="res://Kari/progress_bar_lock.png" id="3_6bp64"]
+[ext_resource type="PackedScene" uid="uid://dneag64fqbmqi" path="res://Scenes/horse.tscn" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://c3r4jy0saccbo" path="res://Images/background_game.png" id="4_344ge"]
+[ext_resource type="Texture2D" uid="uid://bqkr4p4vd4cp0" path="res://Kari/progress_under.png" id="5_6bp64"]
+[ext_resource type="Texture2D" uid="uid://cq6evoxafe0ga" path="res://Kari/progress_bar_normal.png" id="6_344ge"]
+[ext_resource type="PackedScene" uid="uid://bvixnvh2m8mj0" path="res://Scenes/generate_horse.tscn" id="8_344ge"]
+[ext_resource type="FontFile" uid="uid://1umxnanmqeu3" path="res://Fonts/main_font.ttf" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://ba7321pr6lom2" path="res://Codes/fade_rect.gd" id="9_hptm8"]
+[ext_resource type="AudioStream" uid="uid://d0dyafmkxjcjy" path="res://Sounds/BGM/in_play.mp3" id="11_d1ilt"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_21xkr")
+normal_bar = ExtResource("6_344ge")
+locked_bar = ExtResource("3_6bp64")
+max_time = 60
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(1280, 720)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_repeat = 2
+position = Vector2(640, 360)
+texture = ExtResource("4_344ge")
+
+[node name="Snake" parent="." instance=ExtResource("2_bo1nx")]
+position = Vector2(666, 386)
+
+[node name="Camera" type="Camera2D" parent="Snake"]
+position = Vector2(0, -3)
+position_smoothing_enabled = true
+
+[node name="Horse" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(656, 537)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameUI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="Control" parent="CanvasLayer/GameUI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+grow_horizontal = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/GameUI/TopBar"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/GameUI/TopBar/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 0
+
+[node name="StaminaBar" type="TextureProgressBar" parent="CanvasLayer/GameUI/TopBar/Control"]
+layout_mode = 2
+offset_left = 15.0
+offset_right = 315.0
+offset_bottom = 127.0
+size_flags_horizontal = 0
+step = 0.01
+texture_under = ExtResource("5_6bp64")
+texture_progress = ExtResource("6_344ge")
+
+[node name="Control2" type="Control" parent="CanvasLayer/GameUI/TopBar"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="TimeLeft" type="RichTextLabel" parent="CanvasLayer/GameUI/TopBar/Control2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_right = 140.0
+offset_bottom = 85.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_ynf5e")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "年越しまであと
+100秒"
+horizontal_alignment = 1
+
+[node name="Control3" type="Control" parent="CanvasLayer/GameUI/TopBar"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -107.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="HorsePointLabel" type="Label" parent="CanvasLayer/GameUI/TopBar/Control3"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -450.0
+offset_bottom = 61.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_ynf5e")
+theme_override_font_sizes/font_size = 55
+text = "午ポイント: 999"
+horizontal_alignment = 2
+
+[node name="FinishLabel" type="Label" parent="CanvasLayer/GameUI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -11.5
+offset_right = 20.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_ynf5e")
+theme_override_font_sizes/font_size = 188
+text = "～終了～"
+horizontal_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("9_hptm8")
+fade_in_time = 2.5
+fade_out_time = 3.0
+
+[node name="GenerateHorse" parent="." node_paths=PackedStringArray("Camera_node", "Main_node", "Snake") instance=ExtResource("8_344ge")]
+position = Vector2(43, 115)
+Camera_node = NodePath("../Snake")
+Main_node = NodePath("..")
+Snake = NodePath("../Snake")
+
+[node name="WaitTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="BGM_play" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_d1ilt")
+parameters/looping = true
+
+[connection signal="ChangeScore" from="Snake" to="." method="_on_snake_change_score"]
+[connection signal="finish_fade_in" from="CanvasLayer/FadeRect" to="." method="_on_fade_rect_finish_fade_in"]
+[connection signal="finish_fade_out" from="CanvasLayer/FadeRect" to="." method="_on_fade_rect_finish_fade_out"]
+[connection signal="timeout" from="WaitTimer" to="." method="_on_wait_timer_timeout"]

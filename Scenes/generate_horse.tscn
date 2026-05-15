@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://bvixnvh2m8mj0"]
+
+[ext_resource type="Script" uid="uid://sp0qcttyldvw" path="res://Codes/generate_horse.gd" id="1_w72lc"]
+[ext_resource type="PackedScene" uid="uid://dneag64fqbmqi" path="res://Scenes/horse.tscn" id="2_o0j5s"]
+[ext_resource type="PackedScene" uid="uid://103s8736tkjx" path="res://Scenes/rare_horse.tscn" id="3_augqb"]
+[ext_resource type="PackedScene" uid="uid://bqxad6a4rasmr" path="res://Scenes/big_horse.tscn" id="4_y083k"]
+
+[sub_resource type="Curve2D" id="Curve2D_o0j5s"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -743, -478, 0, 0, 0, 0, 730, -467, 0, 0, 0, 0, 734, 455, 0, 0, 0, 0, -750, 459, 0, 0, 0, 0, -736, -476)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o0j5s"]
+size = Vector2(1833, 171)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_augqb"]
+size = Vector2(204, 1412)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y083k"]
+size = Vector2(1826, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o41vj"]
+size = Vector2(88, 1368)
+
+[node name="GenerateHorse" type="Node2D"]
+script = ExtResource("1_w72lc")
+nomarl_horse = ExtResource("2_o0j5s")
+rare_horse = ExtResource("3_augqb")
+big_horse = ExtResource("4_y083k")
+
+[node name="GeneratePath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_o0j5s")
+
+[node name="GeneratePathFllow" type="PathFollow2D" parent="GeneratePath"]
+position = Vector2(-743, -478)
+rotation = 0.00746761
+
+[node name="GenerateTimer" type="Timer" parent="."]
+wait_time = 0.8
+
+[node name="KillZone" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(0, 652)
+shape = SubResource("RectangleShape2D_o0j5s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(970, 25)
+shape = SubResource("RectangleShape2D_augqb")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(-44, -635.5)
+shape = SubResource("RectangleShape2D_y083k")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(-912, 50)
+shape = SubResource("RectangleShape2D_o41vj")
+
+[node name="initGenerate" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="initGenerate"]
+
+[connection signal="timeout" from="GenerateTimer" to="." method="_on_generate_timer_timeout"]
+[connection signal="body_entered" from="KillZone" to="." method="_on_kill_zone_body_entered"]

@@ -8,3 +8,4 @@ script = ExtResource("1_4s2ps")
 
 [node name="BMG_title" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("1_fnl5t")
+parameters/looping = true
